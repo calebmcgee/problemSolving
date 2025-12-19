@@ -1,0 +1,43 @@
+Decomposition
+
+
+- Recipe {item : amount, item : amount, ...}
+
+
+- Available {item : amount, item : amount, ...}
+
+- CakeCount = 0;
+
+- Function cakes
+for item x in Recipe (go from start of Recipe to end)
+    if item x is in Available
+        if the amount Available >= the amount Recipe 
+            if CakeCount >= Available amount / Recipe Amount OR if CakeCount = 0 (On first iteration)  
+                CakeCount = Available amount / Recipe Amount
+            else if CakeCount < Available amount / Recipe Amount
+
+    if item x not in Available
+        end loop, CakeCount = 0
+
+
+
+Example
+
+cakes({flour: 500, sugar: 200, eggs: 1}, {flour: 1200, sugar: 1200, eggs: 5, milk: 200}); 
+
+is item flour in Available? -> yes
+is the flour Available >= flour Recipe -> yes (1200 > 500)
+is CakeCount >= Available amount / Recipe Amount OR CakeCount = 0 -> yes (CakeCount = 0)
+CakeCount = 2
+
+is item sugar in Available -> yes 
+is the sugar Available >= sugar Recipe -> yes (1200 > 200)
+is CakeCount >= Available sugar / Recipe sugar -> no (2 < 1200/ = 6 )
+CakeCount = 2
+
+is item eggs in Available -> yes
+is the eggs Available >= eggs Recipe -> yes (1 > 1)
+is CakeCount >= Available sugar / Recipe sugar -> no (1>=1)
+CakeCount = 2
+
+Returns 2
