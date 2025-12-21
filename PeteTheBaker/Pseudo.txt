@@ -14,7 +14,6 @@ for item x in Recipe (go from start of Recipe to end)
         if the amount Available >= the amount Recipe 
             if CakeCount >= Available amount / Recipe Amount OR if CakeCount = 0 (On first iteration)  
                 CakeCount = Available amount / Recipe Amount
-            else if CakeCount < Available amount / Recipe Amount
 
     if item x not in Available
         end loop, CakeCount = 0
